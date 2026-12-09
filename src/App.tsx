@@ -222,6 +222,12 @@ export function App() {
       return r.mensaje;
     });
 
+  const handleEnviarCorreo = (payload: { alerta_id?: string; para?: string }) =>
+    ejecutarAccion(async () => {
+      const r = await sentinelApi.enviarAlertaCorreo(payload);
+      return r.mensaje;
+    });
+
   const handleReset = () =>
     ejecutarAccion(async () => {
       const r = await sentinelApi.resetSistema();
@@ -473,6 +479,7 @@ export function App() {
                   data={alertas}
                   busy={busy}
                   onSimularAnomalia={handleSimularAnomalia}
+                  onEnviarCorreo={handleEnviarCorreo}
                   onReset={handleReset}
                 />
               )}
@@ -483,6 +490,7 @@ export function App() {
                     data={alertas}
                     busy={busy}
                     onSimularAnomalia={handleSimularAnomalia}
+                    onEnviarCorreo={handleEnviarCorreo}
                     onReset={handleReset}
                   />
                   <ProcessesSection

@@ -127,6 +127,15 @@ export const sentinelApi = {
   // Alertas y Simulación
   getAlertas: () => request<AlertasResponse>('/alertas'),
 
+  enviarAlertaCorreo: (payload: { alerta_id?: string; para?: string }) =>
+    request<{ ok: boolean; id: string | null; para: string; cantidad: number; mensaje: string }>(
+      '/alertas/enviar-correo',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }
+    ),
+
   simularAnomalia: (tipo: TipoAnomalia) =>
     request<{ mensaje: string }>('/simular/anomalia', {
       method: 'POST',
