@@ -227,8 +227,8 @@ export function FileSystemSection({
                           <span
                             className={`rounded-md border px-2 py-0.5 font-mono text-xs font-medium ${
                               esRepeticionBucle
-                                ? 'border-red-500 bg-red-500/25 text-red-200'
-                                : 'border-sky-500/40 bg-sky-500/15 text-sky-200'
+                                ? 'border-red-500 bg-red-500/20 text-red-800 dark:text-red-200'
+                                : 'border-sky-500/40 bg-sky-500/15 text-sky-800 dark:text-sky-200'
                             }`}
                           >
                             B{bloque}
@@ -258,7 +258,7 @@ export function FileSystemSection({
                   </div>
 
                   {archivo.detalle_error && (
-                    <p className="mt-2 text-xs text-red-300">{archivo.detalle_error}</p>
+                    <p className="mt-2 text-xs text-red-600 dark:text-red-300">{archivo.detalle_error}</p>
                   )}
                 </div>
               );
@@ -274,13 +274,13 @@ export function FileSystemSection({
               let destino = 'LIBRE';
 
               if (entry.tipo === 'eof') {
-                estilo = 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
+                estilo = 'border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
                 destino = 'EOF';
               } else if (entry.tipo === 'enlace') {
-                estilo = 'border-sky-500/40 bg-sky-500/15 text-sky-300';
+                estilo = 'border-sky-500/40 bg-sky-500/15 text-sky-700 dark:text-sky-300';
                 destino = `→ B${entry.siguiente}`;
               } else if (entry.tipo === 'corrupto') {
-                estilo = 'border-red-500 bg-red-500/25 text-red-200 font-bold';
+                estilo = 'border-red-500 bg-red-500/20 text-red-700 dark:text-red-200 font-bold';
                 destino = 'ERR';
               }
 

@@ -23,9 +23,12 @@ export type NavSection =
   | 'alertas'
   | 'resumen';
 
+export type ThemeMode = 'dark' | 'light';
+
 interface SidebarProps {
   active: NavSection;
   collapsed: boolean;
+  theme: ThemeMode;
   alertCount: number;
   processCount: number;
   busy: boolean;
@@ -45,6 +48,7 @@ interface NavItem {
 export function Sidebar({
   active,
   collapsed,
+  theme,
   alertCount,
   processCount,
   busy,
@@ -70,12 +74,12 @@ export function Sidebar({
   return (
     <aside
       className={cn(
-        'flex shrink-0 flex-col justify-between border-r border-border bg-[#1c1c1c] transition-[width] duration-200 select-none',
+        'flex shrink-0 flex-col justify-between border-r border-border bg-sidebar transition-[width] duration-200 select-none',
         collapsed ? 'w-14' : 'w-52'
       )}
     >
       <div className="flex flex-col">
-        {/* Logo aria ajustado al ancho del sidebar */}
+        {/* Logo aria ajustado al ancho del sidebar según el tema */}
         <div
           className={cn(
             'flex items-center justify-center border-b border-border/60 transition-all duration-200',
@@ -83,7 +87,7 @@ export function Sidebar({
           )}
         >
           <img
-            src="/aria-logo.png"
+            src={theme === 'dark' ? '/aria-logo.png' : '/aria-logo-light.png'}
             alt="aria"
             className="w-full h-auto object-contain select-none"
             draggable={false}

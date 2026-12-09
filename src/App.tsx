@@ -2,9 +2,11 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   Activity,
   Monitor,
+  Moon,
   RefreshCw,
   Search,
   ShieldAlert,
+  Sun,
   X,
 } from 'lucide-react';
 import { AlertsPanel } from '@/components/sentinel/AlertsPanel';
@@ -12,7 +14,11 @@ import { FileSystemSection } from '@/components/sentinel/FileSystemSection';
 import { MemorySection } from '@/components/sentinel/MemorySection';
 import { ProcessesSection } from '@/components/sentinel/ProcessesSection';
 import { SchedulerSection } from '@/components/sentinel/SchedulerSection';
-import { Sidebar, type NavSection } from '@/components/sentinel/Sidebar';
+import {
+  Sidebar,
+  type NavSection,
+  type ThemeMode,
+} from '@/components/sentinel/Sidebar';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -33,6 +39,20 @@ export function App() {
   const [activeSection, setActiveSection] = useState<NavSection>('procesos');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    const saved = window.localStorage.getItem('aria-theme');
+    return saved === 'light' ? 'light' : 'dark';
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('dark', theme === 'dark');
+    window.localStorage.setItem('aria-theme', theme);
+    const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (favicon) {
+      favicon.href = theme === 'dark' ? '/aria-logo.png' : '/aria-logo-light.png';
+    }
+  }, [theme]);
 
   const [procesos, setProcesos] = useState<ProcesosResponse | null>(null);
   const [memoria, setMemoria] = useState<MemoriaResponse | null>(null);
@@ -214,7 +234,7 @@ export function App() {
     <TooltipProvider>
       <div className="flex h-screen flex-col overflow-hidden bg-background text-foreground">
         {/* Barra superior estilo Administrador de tareas */}
-        <header className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-border bg-[#1c1c1c] px-4">
+        <header className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-border bg-sidebar px-4">
           <div className="flex items-center gap-2.5">
             <Monitor className="size-4 text-primary" />
             <span className="text-sm font-semibold tracking-tight">aria</span>
@@ -227,7 +247,7 @@ export function App() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar por nombre o PID"
-              className="h-8 bg-[#262626] pl-8 pr-7 text-xs border-border/80"
+              className="h-8 bg-background pl-8 pr-7 text-xs border-border/80"
             />
             {searchQuery && (
               <button
@@ -259,9 +279,27 @@ export function App() {
               onClick={() => setAutoRefresh((v) => !v)}
             >
               <Activity
-                className={autoRefresh ? 'size-3.5 text-emerald-400' : 'size-3.5'}
+                className={
+                  autoRefresh
+                    ? 'size-3.5 text-emerald-600 dark:text-emerald-400'
+                    : 'size-3.5'
+                }
               />
               {autoRefresh ? '5s' : 'Off'}
+            </Button>
+            <Button
+              size="icon"
+              variant="ghost"
+              className="size-7"
+              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              title={theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+              aria-label="Cambiar tema"
+            >
+              {theme === 'dark' ? (
+                <Sun className="size-3.5" />
+              ) : (
+                <Moon className="size-3.5" />
+              )}
             </Button>
             <Button
               size="icon"
@@ -281,6 +319,7 @@ export function App() {
           <Sidebar
             active={activeSection}
             collapsed={sidebarCollapsed}
+            theme={theme}
             alertCount={alertCount}
             processCount={procesos?.total ?? 0}
             busy={busy}
@@ -304,7 +343,7 @@ export function App() {
                       {procesos?.total ?? 0}
                     </span>
                     {(procesos?.sospechosos ?? 0) > 0 && (
-                      <span className="text-xs font-medium text-red-400">
+                      <span className="text-xs font-medium text-red-600 dark:text-red-400">
                         {procesos?.sospechosos} sosp.
                       </span>
                     )}

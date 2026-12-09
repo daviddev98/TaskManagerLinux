@@ -10,11 +10,11 @@ const alertVariants = cva(
       variant: {
         default: "bg-card text-card-foreground",
         destructive:
-          "border-red-500/40 bg-red-500/10 text-red-200 [&>svg]:text-red-400",
+          "border-red-500/40 bg-red-500/10 text-red-800 dark:text-red-200 [&>svg]:text-red-600 dark:[&>svg]:text-red-400",
         warning:
-          "border-amber-500/40 bg-amber-500/10 text-amber-100 [&>svg]:text-amber-400",
+          "border-amber-500/40 bg-amber-500/10 text-amber-900 dark:text-amber-100 [&>svg]:text-amber-600 dark:[&>svg]:text-amber-400",
         success:
-          "border-emerald-500/40 bg-emerald-500/10 text-emerald-100 [&>svg]:text-emerald-400",
+          "border-emerald-500/40 bg-emerald-500/10 text-emerald-900 dark:text-emerald-100 [&>svg]:text-emerald-600 dark:[&>svg]:text-emerald-400",
       },
     },
     defaultVariants: {

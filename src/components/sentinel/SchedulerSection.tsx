@@ -179,10 +179,10 @@ export function SchedulerSection({
                     <TableCell className="text-center font-mono">{r.tiempo_rafaga}</TableCell>
                     <TableCell className="text-center font-mono">{r.tiempo_inicio}</TableCell>
                     <TableCell className="text-center font-mono">{r.tiempo_fin}</TableCell>
-                    <TableCell className="text-center font-mono font-semibold text-sky-400">
+                    <TableCell className="text-center font-mono font-semibold text-sky-600 dark:text-sky-400">
                       {r.tiempo_espera}
                     </TableCell>
-                    <TableCell className="text-center font-mono font-semibold text-emerald-400">
+                    <TableCell className="text-center font-mono font-semibold text-emerald-600 dark:text-emerald-400">
                       {r.tiempo_retorno}
                     </TableCell>
                   </TableRow>
