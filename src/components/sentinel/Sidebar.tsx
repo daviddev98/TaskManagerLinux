@@ -74,98 +74,115 @@ export function Sidebar({
         collapsed ? 'w-14' : 'w-52'
       )}
     >
-      <div className="flex flex-col gap-1 p-2">
-        {/* Botón hamburguesa estilo Task Manager */}
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={onToggleCollapse}
-              className="mb-2 flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground cursor-pointer"
-              aria-label="Alternar navegación"
-            >
-              <Menu className="size-4" />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent side="right">
-            {collapsed ? 'Expandir menú' : 'Contraer menú'}
-          </TooltipContent>
-        </Tooltip>
+      <div className="flex flex-col">
+        {/* Logo aria ajustado al ancho del sidebar */}
+        <div
+          className={cn(
+            'flex items-center justify-center border-b border-border/60 transition-all duration-200',
+            collapsed ? 'px-1.5 py-2.5' : 'px-4 py-3'
+          )}
+        >
+          <img
+            src="/aria-logo.png"
+            alt="aria"
+            className="w-full h-auto object-contain select-none"
+            draggable={false}
+          />
+        </div>
 
-        {/* Elementos de navegación */}
-        <nav className="flex flex-col gap-1">
-          {items.map((item) => {
-            const Icon = item.icon;
-            const isActive = active === item.id;
-
-            const button = (
+        <div className="flex flex-col gap-1 p-2">
+          {/* Botón hamburguesa estilo Task Manager */}
+          <Tooltip>
+            <TooltipTrigger asChild>
               <button
-                key={item.id}
                 type="button"
-                onClick={() => onSelect(item.id)}
-                className={cn(
-                  'group relative flex h-10 w-full items-center gap-3 rounded-md px-2.5 text-sm transition-colors cursor-pointer',
-                  isActive
-                    ? 'bg-accent text-foreground font-medium'
-                    : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground'
-                )}
+                onClick={onToggleCollapse}
+                className="mb-1 flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground cursor-pointer"
+                aria-label="Alternar navegación"
               >
-                {/* Barra vertical azul característica de Windows 11 */}
-                {isActive && (
-                  <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-primary" />
-                )}
-
-                <span className="relative flex size-5 shrink-0 items-center justify-center">
-                  <Icon
-                    className={cn(
-                      'size-[18px]',
-                      isActive
-                        ? 'text-primary'
-                        : item.badgeDestructive
-                          ? 'text-red-400'
-                          : 'text-muted-foreground group-hover:text-foreground'
-                    )}
-                  />
-                  {collapsed && item.badgeDestructive && (
-                    <span className="absolute -top-1 -right-1 size-2 rounded-full bg-red-500" />
-                  )}
-                </span>
-
-                {!collapsed && (
-                  <>
-                    <span className="flex-1 truncate text-left">{item.label}</span>
-                    {item.badge !== undefined && (
-                      <span
-                        className={cn(
-                          'rounded px-1.5 py-0.5 font-mono text-[11px] leading-none',
-                          item.badgeDestructive
-                            ? 'bg-red-500/20 text-red-400 font-semibold'
-                            : 'bg-muted text-muted-foreground'
-                        )}
-                      >
-                        {item.badge}
-                      </span>
-                    )}
-                  </>
-                )}
+                <Menu className="size-4" />
               </button>
-            );
+            </TooltipTrigger>
+            <TooltipContent side="right">
+              {collapsed ? 'Expandir menú' : 'Contraer menú'}
+            </TooltipContent>
+          </Tooltip>
 
-            if (collapsed) {
-              return (
-                <Tooltip key={item.id}>
-                  <TooltipTrigger asChild>{button}</TooltipTrigger>
-                  <TooltipContent side="right">
-                    {item.label}
-                    {item.badge !== undefined ? ` (${item.badge})` : ''}
-                  </TooltipContent>
-                </Tooltip>
+          {/* Elementos de navegación */}
+          <nav className="flex flex-col gap-1">
+            {items.map((item) => {
+              const Icon = item.icon;
+              const isActive = active === item.id;
+
+              const button = (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onSelect(item.id)}
+                  className={cn(
+                    'group relative flex h-10 w-full items-center gap-3 rounded-md px-2.5 text-sm transition-colors cursor-pointer',
+                    isActive
+                      ? 'bg-accent text-foreground font-medium'
+                      : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground'
+                  )}
+                >
+                  {/* Barra vertical azul característica de Windows 11 */}
+                  {isActive && (
+                    <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-primary" />
+                  )}
+
+                  <span className="relative flex size-5 shrink-0 items-center justify-center">
+                    <Icon
+                      className={cn(
+                        'size-[18px]',
+                        isActive
+                          ? 'text-primary'
+                          : item.badgeDestructive
+                            ? 'text-red-400'
+                            : 'text-muted-foreground group-hover:text-foreground'
+                      )}
+                    />
+                    {collapsed && item.badgeDestructive && (
+                      <span className="absolute -top-1 -right-1 size-2 rounded-full bg-red-500" />
+                    )}
+                  </span>
+
+                  {!collapsed && (
+                    <>
+                      <span className="flex-1 truncate text-left">{item.label}</span>
+                      {item.badge !== undefined && (
+                        <span
+                          className={cn(
+                            'rounded px-1.5 py-0.5 font-mono text-[11px] leading-none',
+                            item.badgeDestructive
+                              ? 'bg-red-500/20 text-red-400 font-semibold'
+                              : 'bg-muted text-muted-foreground'
+                          )}
+                        >
+                          {item.badge}
+                        </span>
+                      )}
+                    </>
+                  )}
+                </button>
               );
-            }
 
-            return button;
-          })}
-        </nav>
+              if (collapsed) {
+                return (
+                  <Tooltip key={item.id}>
+                    <TooltipTrigger asChild>{button}</TooltipTrigger>
+                    <TooltipContent side="right">
+                      {item.label}
+                      {item.badge !== undefined ? ` (${item.badge})` : ''}
+                    </TooltipContent>
+                  </Tooltip>
+                );
+              }
+
+              return button;
+            })}
+          </nav>
+        </div>
       </div>
 
       {/* Acción inferior estilo ícono de configuración en Task Manager */}

@@ -217,7 +217,7 @@ export function App() {
         <header className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-border bg-[#1c1c1c] px-4">
           <div className="flex items-center gap-2.5">
             <Monitor className="size-4 text-primary" />
-            <span className="text-sm font-semibold tracking-tight">SentinelOS</span>
+            <span className="text-sm font-semibold tracking-tight">aria</span>
           </div>
 
           {/* Buscador central */}
